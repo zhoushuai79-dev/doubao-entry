@@ -7,10 +7,14 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
   Write-Host 'git missing: winget install --id Git.Git -e' -ForegroundColor Yellow; exit 4
 }
 
-Write-Host '1/3 access: press Enter if an SSH key is configured, else paste a read-only PAT'
-$pat = Read-Host '  PAT (optional)'
 $dest = Join-Path $env:TEMP ("doubao-hosts-" + (Get-Date -Format 'HHmmss'))
-if ($pat) { $url = "https://x-access-token:$pat@github.com/$Repo.git" } else { $url = "git@github.com:$Repo.git" }
+if ($env:DOUBAO_HOSTS_URL) {
+  $url = $env:DOUBAO_HOSTS_URL; Write-Host '1/3 using DOUBAO_HOSTS_URL'
+} else {
+  Write-Host '1/3 access: press Enter if a key/alias is configured, else paste a read-only PAT'
+  $pat = Read-Host '  PAT (optional)'
+  if ($pat) { $url = "https://x-access-token:$pat@github.com/$Repo.git" } else { $url = "git@github.com:$Repo.git" }
+}
 
 Write-Host "2/3 cloning to $dest"
 & git clone --depth 1 --quiet $url $dest 2>$null

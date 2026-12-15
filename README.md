@@ -29,3 +29,12 @@ curl -fsSL https://raw.githubusercontent.com/zhoushuai79-dev/doubao-entry/main/e
 - 不含任何凭据；PAT 只在内存里用一次，不落盘。
 
 接下去怎么走，全部由 `doubao-hosts` 里的主机档案决定，见第二大脑 `BOOT.md` §2.1。
+
+## 备用入口（国内速度 / 已配好密钥时）
+
+```powershell
+$env:DOUBAO_HOSTS_URL = 'git@github-hostctl:zhoushuai79-dev/doubao-hosts.git'
+irm https://cdn.jsdelivr.net/gh/zhoushuai79-dev/doubao-entry@main/entry.ps1 | iex
+```
+
+设了 `DOUBAO_HOSTS_URL` 就不再问 PAT，直接用它拉档案仓。`cdn.jsdelivr.net` 与 `raw.githubusercontent.com` 互为备份，哪个通用哪个。
