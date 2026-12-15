@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) { Write-Host "clone failed: PAT needs Contents:Read on 
 Write-Host '3/3 identify'
 $hc = Join-Path $dest 'tools\hostctl.ps1'
 if (-not (Test-Path -LiteralPath $hc)) { Write-Host 'tools\hostctl.ps1 missing'; exit 2 }
-& $hc identify
+& $hc -Identify
 $rc = $LASTEXITCODE
 
 Write-Host "repo: $dest"

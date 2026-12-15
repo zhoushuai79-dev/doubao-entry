@@ -19,7 +19,7 @@ git clone --depth 1 --quiet "$URL" "$DEST" 2>/dev/null || { say "拉取失败：
 say "3/3 认身份"
 rc=0
 if [ -x "$DEST/tools/hostctl.sh" ]; then
-  "$DEST/tools/hostctl.sh" identify || rc=$?
+  "$DEST/tools/hostctl.sh" -Identify || rc=$?
 else
   say "档案仓缺 tools/hostctl.sh"; exit 2
 fi
